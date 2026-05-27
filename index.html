@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Vocabulary Pronunciation Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FFE5EC;
+            --card-color: #FFFFFF;
+            --primary-pink: #FF8FAB;
+            --dark-pink: #FB6F92;
+            --accent-blue: #B3E5FC;
+            --text-color: #4A4A4A;
+            --success-color: #79D70F;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .app-container {
+            background: var(--card-color);
+            border-radius: 30px;
+            padding: 30px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 25px rgba(251, 111, 146, 0.2);
+            text-align: center;
+            border: 4px solid #FFF;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--dark-pink);
+            font-size: 2.2rem;
+            margin-top: 0;
+            text-shadow: 2px 2px #FFF;
+        }
+
+        .topic-badge {
+            background: var(--accent-blue);
+            color: #2196F3;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .word-card {
+            background: #FFF0F5;
+            border: 3px dashed var(--primary-pink);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .target-word {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: var(--dark-pink);
+            margin: 0;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .ipa {
+            font-size: 1.2rem;
+            color: #888;
+            margin: 5px 0 10px 0;
+        }
+
+        .meaning {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+
+        .hint-sentence {
+            font-size: 0.95rem;
+            color: #777;
+            font-style: italic;
+            border-top: 1px dashed #FFC2D1;
+            padding-top: 10px;
+            margin: 10px 0 0 0;
+        }
+
+        .audio-btn {
+            background: var(--primary-pink);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 0 var(--dark-pink);
+        }
+
+        .audio-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .audio-btn svg {
+            fill: white;
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--dark-pink);
+            transition: all 0.2s;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .btn:disabled {
+            background: #E0E0E0;
+            box-shadow: 0 4px 0 #BDBDBD;
+            cursor: not-allowed;
+        }
+
+        .mic-section {
+            margin: 25px 0;
+        }
+
+        .mic-btn {
+            background: white;
+            border: 4px solid var(--primary-pink);
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .mic-btn.recording {
+            animation: pulse 1.5s infinite;
+            background: var(--bg-color);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 111, 146, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(251, 111, 146, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 111, 146, 0); }
+        }
+
+        .mic-btn svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--dark-pink);
+            margin-top: 4px;
+        }
+
+        .status-text {
+            font-weight: bold;
+            margin-top: 10px;
+            min-height: 24px;
+            color: #888;
+        }
+
+        .result-box {
+            background: #F9F9F9;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            display: none;
+            border: 2px solid #EEE;
+        }
+
+        .score {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            margin: 5px 0;
+        }
+
+        .user-transcript {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .user-transcript span.correct {
+            color: var(--success-color);
+        }
+        .user-transcript span.wrong {
+            color: var(--dark-pink);
+        }
+
+        .confetti {
+            font-size: 2.2rem;
+            display: none;
+            margin-top: 10px;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>📢 Speak Up! 🌟</h1>
+    <span class="topic-badge">🎒 Chủ đề: School (Trường học)</span>
+
+    <div class="nav-buttons">
+        <button class="btn" id="prev-btn" onclick="changeWord(-1)">⬅️ Trước</button>
+        <span id="progress" style="align-self: center; font-weight: bold; color: var(--dark-pink);">1/10</span>
+        <button class="btn" id="next-btn" onclick="changeWord(1)">Tiếp ➡️</button>
+    </div>
+
+    <div class="word-card">
+        <p class="target-word" id="word-display">...</p>
+        <p class="ipa" id="ipa-display">...</p>
+        <p class="meaning" id="meaning-display">...</p>
+        <p class="hint-sentence" id="hint-display">...</p>
+        
+        <button class="audio-btn" onclick="speakTargetWord()" title="Nghe phát âm mẫu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+    </div>
+
+    <div class="mic-section">
+        <button class="mic-btn" id="mic-button" onclick="toggleListening()">
+            <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+        </button>
+        <div class="status-text" id="status-text">Bấm mic và đọc từ phía trên nhé!</div>
+    </div>
+
+    <div class="confetti" id="confetti">🎉 Hoàn hảo! 🥳</div>
+
+    <div class="result-box" id="result-box">
+        <div class="user-transcript">Bạn vừa nói: "<span id="speech-output">...</span>"</div>
+        <div class="score" id="score-output">0%</div>
+    </div>
+</div>
+
+<script>
+    // Danh sách 10 từ vựng và câu ví dụ chuẩn Anh - Mỹ chủ đề School
+    const vocabulary = [
+        { word: "Teacher", ipa: "/ˈtiːtʃər/", meaning: "Giáo viên", hint: "Ví dụ: She is my favorite teacher." },
+        { word: "Student", ipa: "/ˈstuːdnt/", meaning: "Học sinh / Sinh viên", hint: "Ví dụ: I am a good student." },
+        { word: "Classroom", ipa: "/ˈklæsruːm/", meaning: "Lớp học", hint: "Ví dụ: Our classroom is very big." },
+        { word: "Whiteboard", ipa: "/ˈwaɪtbɔːrd/", meaning: "Bảng trắng", hint: "Ví dụ: Look at the whiteboard, please." },
+        { word: "Backpack", ipa: "/ˈbækpæk/", meaning: "Ba lô", hint: "Ví dụ: I put my books in my backpack." },
+        { word: "Notebook", ipa: "/ˈnoʊtbʊk/", meaning: "Vở, tập viết", hint: "Ví dụ: Write this down in your notebook." },
+        { word: "Pencil", ipa: "/ˈpensl/", meaning: "Bút chì", hint: "Ví dụ: Can I borrow your pencil?" },
+        { word: "Library", ipa: "/ˈlaɪbreri/", meaning: "Thư viện", hint: "Ví dụ: We study quietly in the library." },
+        { word: "Principal", ipa: "/ˈprɪnsəpl/", meaning: "Hiệu trưởng", hint: "Ví dụ: The principal is very friendly." },
+        { word: "Homework", ipa: "/ˈhoʊmwɜːrk/", meaning: "Bài tập về nhà", hint: "Ví dụ: I always do my homework." }
+    ];
+
+    let currentIndex = 0;
+    let recognition;
+    let isRecording = false;
+
+    // Khởi tạo Web Speech API
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        
+        recognition.lang = 'en-US'; // Chuẩn giọng Anh - Mỹ
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+            isRecording = true;
+            document.getElementById('mic-button').classList.add('recording');
+            document.getElementById('status-text').innerText = "🎈 Đang lắng nghe... Hãy nói to rõ!";
+            document.getElementById('status-text').style.color = "var(--dark-pink)";
+        };
+
+        recognition.onresult = (event) => {
+            const speechResult = event.results[0][0].transcript;
+            processResult(speechResult);
+        };
+
+        recognition.onerror = (event) => {
+            console.error(event.error);
+            document.getElementById('status-text').innerText = "❌ Không nghe rõ, bạn thử lại nhé!";
+            stopRecordingState();
+        };
+
+        recognition.onend = () => {
+            stopRecordingState();
+        };
+    } else {
+        alert("Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy dùng Google Chrome để có trải nghiệm tốt nhất nhé!");
+        document.getElementById('mic-button').disabled = true;
+        document.getElementById('status-text').innerText = "Thiết bị không hỗ trợ ghi âm.";
+    }
+
+    // Hàm cập nhật dữ liệu thẻ từ vựng
+    function updateWord() {
+        const currentData = vocabulary[currentIndex];
+        document.getElementById('word-display').innerText = currentData.word;
+        document.getElementById('ipa-display').innerText = currentData.ipa;
+        document.getElementById('meaning-display').innerText = currentData.meaning;
+        document.getElementById('hint-display').innerText = currentData.hint;
+        document.getElementById('progress').innerText = `${currentIndex + 1}/${vocabulary.length}`;
+        
+        // Reset lại giao diện kết quả cũ
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('confetti').style.display = 'none';
+        document.getElementById('status-text').innerText = "Bấm mic và đọc từ phía trên nhé!";
+        document.getElementById('status-text').style.color = "#888";
+
+        // Vô hiệu hóa nút bấm nếu ở đầu hoặc cuối danh sách
+        document.getElementById('prev-btn').disabled = currentIndex === 0;
+        document.getElementById('next-btn').disabled = currentIndex === vocabulary.length - 1;
+    }
+
+    function changeWord(direction) {
+        currentIndex += direction;
+        if (currentIndex < 0) currentIndex = 0;
+        if (currentIndex >= vocabulary.length) currentIndex = vocabulary.length - 1;
+        updateWord();
+    }
+
+    // Phát âm chuẩn Mỹ (Text-to-Speech)
+    function speakTargetWord() {
+        const word = vocabulary[currentIndex].word;
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US'; 
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleListening() {
+        if (!recognition) return;
+        if (isRecording) {
+            recognition.stop();
+        } else {
+            recognition.start();
+        }
+    }
+
+    function stopRecordingState() {
+        isRecording = false;
+        document.getElementById('mic-button').classList.remove('recording');
+    }
+
+    // Thuật toán so sánh khoảng cách Levenshtein để chấm điểm % chính xác
+    function calculateSimilarity(str1, str2) {
+        const s1 = str1.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim();
+        const s2 = str2.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim();
+        
+        if (s1 === s2) return 100;
+        
+        const track = Array(s2.length + 1).fill(null).map(() => Array(s1.length + 1).fill(null));
+        for (let i = 0; i <= s1.length; i += 1) track[0][i] = i;
+        for (let j = 0; j <= s2.length; j += 1) track[j][0] = j;
+        for (let j = 1; j <= s2.length; j += 1) {
+            for (let i = 1; i <= s1.length; i += 1) {
+                const indicator = s1[i - 1] === s2[j - 1] ? 0 : 1;
+                track[j][i] = Math.min(
+                    track[j - 1][i] + 1, // xóa ký tự
+                    track[j][i - 1] + 1, // thêm ký tự
+                    track[j - 1][i - 1] + indicator // thay thế ký tự
+                );
+            }
+        }
+        const distance = track[s2.length][s1.length];
+        const maxLength = Math.max(s1.length, s2.length);
+        return Math.round(((maxLength - distance) / maxLength) * 100);
+    }
+
+    // Xử lý và hiển thị điểm số
+    function processResult(userSpeech) {
+        const target = vocabulary[currentIndex].word;
+        const score = calculateSimilarity(userSpeech, target);
+        
+        const resultBox = document.getElementById('result-box');
+        const speechOutput = document.getElementById('speech-output');
+        const scoreOutput = document.getElementById('score-output');
+        const confetti = document.getElementById('confetti');
+
+        resultBox.style.display = 'block';
+        
+        if (score >= 80) {
+            speechOutput.innerHTML = `<span class="correct">${userSpeech}</span>`;
+            scoreOutput.style.color = "var(--success-color)";
+            confetti.style.display = 'block';
+            document.getElementById('status-text').innerText = "🌟 Xuất sắc luôn bạn ơi!";
+        } else if (score >= 50) {
+            speechOutput.innerHTML = `<span class="wrong">${userSpeech}</span>`;
+            scoreOutput.style.color = "#FF9800";
+            confetti.style.display = 'none';
+            document.getElementById('status-text').innerText = "👍 Gần đúng rồi, cố lên tí nữa!";
+        } else {
+            speechOutput.innerHTML = `<span class="wrong">${userSpeech}</span>`;
+            scoreOutput.style.color = "var(--dark-pink)";
+            confetti.style.display = 'none';
+            document.getElementById('status-text').innerText = "💪 Đừng nản lòng, thử lại nhé!";
+        }
+
+        scoreOutput.innerText = score + "%";
+    }
+
+    // Khởi chạy ứng dụng
+    updateWord();
+</script>
+
+</body>
+</html>
